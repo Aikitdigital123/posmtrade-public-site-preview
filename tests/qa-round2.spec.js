@@ -53,9 +53,16 @@ test("phone: the stand's buttons stay inside the stand's sheet while scrolling",
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(600);
   for (const y of [0, 300, 600, 900]) {
-    await page.evaluate((y) => window.scrollTo(0, y), y);
+    // instant scroll and one measurement of both boxes: the page scrolls smoothly, two separate reads
+    // under load caught two different moments of the scroll (flaky 1 in 3)
+    await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), y);
     await page.waitForTimeout(150);
-    const [btn, stage] = await Promise.all([page.locator(".stand-toggle").boundingBox(), page.locator(".stand-stage").boundingBox()]);
+    const [btn, stage] = await page.evaluate(() =>
+      [".stand-toggle", ".stand-stage"].map((s) => {
+        const r = document.querySelector(s).getBoundingClientRect();
+        return { y: r.y, height: r.height };
+      }),
+    );
     expect(btn.y + btn.height).toBeLessThanOrEqual(stage.y + stage.height + 1);
   }
 });

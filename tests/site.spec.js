@@ -342,7 +342,7 @@ test.describe("content rules", () => {
     await expect(page.locator(".hero3 .lead")).toHaveText("Картонні дисплеї та POS-матеріали: від конструкції до доставки.");
     await expect(page.locator(".hero3-actions a[href='#request']")).toHaveText(/Надіслати запит/);
     await expect(page.locator(".hero3-actions a[href='#portfolio']")).toHaveText("Наші роботи");
-    await expect(page.locator("#about")).toContainText("У POS-матеріалах з 2004 року");
+    await expect(page.locator("#about")).toContainText("Повний цикл POS-матеріалів");
   });
 
   test("clients: the logo grid from logo_comp.pdf, every logo loads and has its name", async ({ page }) => {

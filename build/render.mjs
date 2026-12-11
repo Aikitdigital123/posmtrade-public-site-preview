@@ -431,7 +431,7 @@ function home(c, lang) {
           </div>
         </div>
       </div>
-      <a class="scroll-hint" href="#about" aria-label="${esc(c.intro.title)}"><span></span></a>
+      <a class="scroll-hint" href="#about" aria-label="${esc(c.intro.title.replace(/<[^>]+>/g, ""))}"><span></span></a>
     </section>
 
     <section class="section intro3" id="about">
