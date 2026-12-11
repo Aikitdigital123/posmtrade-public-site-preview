@@ -866,24 +866,8 @@ h3 {
   font-size: 1.08rem;
 }
 
-.request3-mail {
-  margin-top: 32px;
-  padding-top: 28px;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-}
 
-.request3-mail p {
-  margin: 0 0 14px;
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 0.96rem;
-}
 
-.request3-addr {
-  display: block;
-  margin-top: 12px;
-  font: 500 0.82rem var(--mono);
-  color: var(--lime);
-}
 
 .request3 .order {
   margin: 0;

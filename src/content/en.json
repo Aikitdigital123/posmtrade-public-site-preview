@@ -561,10 +561,7 @@
   "request": {
     "eyebrow": "Request",
     "title": "Send a request",
-    "text": "Fill in the form — we will call you, propose a design and calculate the price. Product photos or artwork are easiest to send by e-mail.",
-    "mail": "Write with files",
-    "mailNote": "Photos, drawings or artwork — send them by e-mail to our manager:",
-    "mailSubject": "Request from the POSM TRADE website"
+    "text": "Fill in the form — we will call you, propose a design and calculate the price."
   },
   "footer3": {
     "tagline": "Cardboard displays and POS materials: from design to delivery."

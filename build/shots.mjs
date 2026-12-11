@@ -10,7 +10,7 @@ import { chromium, devices } from "@playwright/test";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
-const BASE = "/posmtrade-public-site/";
+const BASE = process.env.SITE_BASE ?? "/posmtrade-public-site/";
 const args = process.argv.slice(2);
 const outIdx = args.indexOf("--out");
 if (outIdx < 0 || !args[outIdx + 1]) {

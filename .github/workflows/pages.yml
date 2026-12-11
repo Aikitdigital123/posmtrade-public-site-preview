@@ -17,6 +17,11 @@ jobs:
     name: Build site (Vite)
     # Playwright 1.57 supports Ubuntu up to 24.04 (ubuntu-latest is 26.04)
     runs-on: ubuntu-24.04
+    # the same workflow deploys the preview copy (repo posmtrade-public-site-preview, owner 2026-12-11):
+    # paths follow the repository name, and a preview is never indexed
+    env:
+      SITE_BASE: /${{ github.event.repository.name }}/
+      SITE_PREVIEW: ${{ endsWith(github.event.repository.name, '-preview') && '1' || '' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6

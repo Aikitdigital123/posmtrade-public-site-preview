@@ -364,11 +364,12 @@ test.describe("content rules", () => {
     await expect(page.locator(".production3-card [data-count]")).toHaveAttribute("data-count", "1700");
   });
 
-  test("request: the form and a mail link with files to the sales manager", async ({ page }) => {
+  test("request: only the form, no sending of files for now (owner 2026-12-11)", async ({ page }) => {
     await page.goto("");
     const req = page.locator("#request");
     await expect(req.locator("form#order")).toHaveCount(1);
-    await expect(req.locator("a[href^='mailto:o.anishchenko@branaldi-sv.com?subject=']")).toHaveCount(1);
+    await expect(req.locator("input[type=file]")).toHaveCount(0);
+    await expect(req.locator(".request3-copy a[href^='mailto:']")).toHaveCount(0);
   });
 
   test("legal pages name the operator (POSMTRADE) with a contact and a date", async ({ page }) => {

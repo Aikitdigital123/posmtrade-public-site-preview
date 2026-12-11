@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
-const base = "/posmtrade-public-site/";
+const base = process.env.SITE_BASE ?? "/posmtrade-public-site/";
 const problems = [];
 
 const required = ["index.html", "privacy.html", "terms.html"].flatMap((p) => [

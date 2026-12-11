@@ -2,7 +2,8 @@
 // exactly as GitHub Pages serves it.
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 4790;
+const PORT = Number(process.env.TEST_PORT ?? 4790);
+const BASE = process.env.SITE_BASE ?? "/posmtrade-public-site/";
 
 export default defineConfig({
   testDir: "tests",
@@ -12,7 +13,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: {
-    baseURL: `http://localhost:${PORT}/posmtrade-public-site/`,
+    baseURL: `http://localhost:${PORT}${BASE}`,
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
@@ -22,7 +23,7 @@ export default defineConfig({
   ],
   webServer: {
     command: `npx vite preview --port ${PORT} --strictPort`,
-    url: `http://localhost:${PORT}/posmtrade-public-site/`,
+    url: `http://localhost:${PORT}${BASE}`,
     reuseExistingServer: !process.env.CI,
   },
 });

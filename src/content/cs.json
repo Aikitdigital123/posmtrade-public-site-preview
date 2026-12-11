@@ -561,10 +561,7 @@
   "request": {
     "eyebrow": "Poptávka",
     "title": "Poslat poptávku",
-    "text": "Vyplňte formulář – zavoláme vám, navrhneme konstrukci a spočítáme cenu. Fotografii výrobku nebo podklady můžete poslat e-mailem.",
-    "mail": "Napsat s přílohami",
-    "mailNote": "Fotografie, výkresy nebo grafiku pošlete e-mailem manažerovi:",
-    "mailSubject": "Poptávka z webu POSM TRADE"
+    "text": "Vyplňte formulář – zavoláme vám, navrhneme konstrukci a spočítáme cenu."
   },
   "footer3": {
     "tagline": "Kartonové displeje a POS materiály: od konstrukce po doručení."

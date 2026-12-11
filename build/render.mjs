@@ -402,8 +402,6 @@ function home(c, lang) {
         </article>`,
     )
     .join("");
-  const manager = site.people.find((p) => p.group === "sales" && p.email.startsWith("o."));
-  const mailto = `mailto:${manager.email}?subject=${encodeURIComponent(c.request.mailSubject)}`;
 
   return `
   <main id="content">
@@ -505,11 +503,6 @@ function home(c, lang) {
         <p class="eyebrow mono"><span class="dot" aria-hidden="true"></span>${esc(c.request.eyebrow)}</p>
         <h2 class="split">${words(c.request.title)}</h2>
         <p>${esc(c.request.text)}</p>
-        <div class="request3-mail">
-          <p>${esc(c.request.mailNote)}</p>
-          <a class="button outline-light" href="${esc(mailto)}">${ICON_MAIL}${esc(c.request.mail)}</a>
-          <span class="request3-addr">${esc(manager.email)}</span>
-        </div>
       </div>
       ${orderForm(c)}
     </section>
@@ -551,7 +544,7 @@ function render({ lang, dir }, page) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="${esc(description)}">
+  ${process.env.SITE_PREVIEW ? '<meta name="robots" content="noindex, nofollow">\n  ' : ""}  <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${SITE}${pathOf(lang, page)}">
   ${alternates}
   <link rel="alternate" hreflang="x-default" href="${SITE}${pathOf("uk", page)}">
