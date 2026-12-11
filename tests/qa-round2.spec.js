@@ -47,57 +47,31 @@ for (const p of ["privacy.html", "cs/terms.html"]) {
   });
 }
 
-test("phone: the stand never slides under the numbers", async ({ page, isMobile }) => {
+test("phone: the stand's buttons stay inside the stand's sheet while scrolling", async ({ page, isMobile }) => {
   test.skip(!isMobile, "phone only");
   await page.goto("");
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(600);
   for (const y of [0, 300, 600, 900]) {
     await page.evaluate((y) => window.scrollTo(0, y), y);
     await page.waitForTimeout(150);
-    const btn = await page.locator(".stand-toggle").boundingBox();
-    const stats = await page.locator(".stats").boundingBox();
-    expect(btn.y + btn.height).toBeLessThanOrEqual(stats.y + 1);
+    const [btn, stage] = await Promise.all([page.locator(".stand-toggle").boundingBox(), page.locator(".stand-stage").boundingBox()]);
+    expect(btn.y + btn.height).toBeLessThanOrEqual(stage.y + stage.height + 1);
   }
 });
 
 test.describe("laptop 1280×720", () => {
   test.use({ viewport: { width: 1280, height: 720 } });
-  test("order button and the stand's button are on screen", async ({ page, isMobile }) => {
+  test("request buttons and the stand's button are on screen", async ({ page, isMobile }) => {
     test.skip(isMobile, "desktop only");
     await page.goto("");
     await page.waitForTimeout(800);
-    for (const sel of [".order-title", ".order-link", ".stand-toggle"]) {
+    for (const sel of [".order-link", ".hero3-actions .button.lime", ".stand-toggle"]) {
       const b = await page.locator(sel).boundingBox();
       expect(b.y + b.height).toBeLessThanOrEqual(720);
     }
   });
 });
-
-test("phone: the active project tab is always visible in its row", async ({ page, isMobile }) => {
-  test.skip(!isMobile, "phone only");
-  await page.goto("");
-  await page.locator("#projects").scrollIntoViewIfNeeded();
-  const row = page.locator(".proj-tabs");
-  for (const k of ["decoration", "tray", "cube", "display"]) {
-    await page.evaluate((k) => document.querySelector(`#pt-${k}`).click(), k);
-    await page.waitForTimeout(700);
-    const [r, t] = await Promise.all([row.boundingBox(), page.locator(`#pt-${k}`).boundingBox()]);
-    expect(t.x).toBeGreaterThanOrEqual(r.x - 1);
-    expect(t.x + t.width).toBeLessThanOrEqual(r.x + r.width + 1);
-  }
-});
-
-for (const vp of [{ width: 820, height: 1180 }, { width: 390, height: 844 }]) {
-  test.describe(`die-line at ${vp.width}px`, () => {
-    test.use({ viewport: vp });
-    test("the drawing fits its frame, no big empty area", async ({ page }) => {
-      await page.goto("");
-      await page.locator("#mockup").scrollIntoViewIfNeeded();
-      const [stage, art] = await Promise.all([page.locator(".mockup-stage").boundingBox(), page.locator(".dieline-svg").boundingBox()]);
-      expect(art.y + art.height).toBeLessThanOrEqual(stage.y + stage.height + 1);
-      expect(stage.height - art.height).toBeLessThan(80);
-    });
-  });
-}
 
 test("headings: a one-letter word never ends a line (it is glued to the next word)", async ({ page }) => {
   for (const dir of ["", "cs/", "en/"]) {
@@ -107,15 +81,17 @@ test("headings: a one-letter word never ends a line (it is glued to the next wor
   }
 });
 
-test("small blue texts, buttons and the contact banner meet WCAG AA contrast", async ({ page }) => {
+test("brandbook colours meet WCAG AA: captions, graphite on lime buttons, white on navy", async ({ page }) => {
   await page.goto("");
-  const eyebrow = await page.locator("#services .eyebrow").evaluate((e) => getComputedStyle(e).color);
-  expect(contrast(rgb(eyebrow), [244, 251, 255])).toBeGreaterThanOrEqual(4.5);
-  // white text on the start (lightest) colour of the button and banner gradients
-  for (const sel of [".order-send", ".order-link", ".contact-card"]) {
-    const bg = await page.locator(sel).evaluate((e) => getComputedStyle(e).backgroundImage);
-    const first = rgb(bg.slice(bg.indexOf("rgb")));
-    expect(contrast([255, 255, 255], first), `${sel} ${bg}`).toBeGreaterThanOrEqual(4.5);
+  const color = (sel, prop = "color") => page.locator(sel).first().evaluate((e, p) => getComputedStyle(e)[p], prop);
+  // lime is never text on white (brandbook p. 9): small captions are navy
+  expect(contrast(rgb(await color("#products .eyebrow")), [255, 255, 255])).toBeGreaterThanOrEqual(4.5);
+  for (const sel of [".order-send", ".hero3-actions .button.lime"]) {
+    const [fg, bg] = [await color(sel), await color(sel, "backgroundColor")];
+    expect(contrast(rgb(fg), rgb(bg)), sel).toBeGreaterThanOrEqual(4.5);
+  }
+  for (const sel of [".hero3", ".contact-card", ".request3"]) {
+    expect(contrast([255, 255, 255], rgb(await color(sel, "backgroundColor"))), sel).toBeGreaterThanOrEqual(4.5);
   }
 });
 

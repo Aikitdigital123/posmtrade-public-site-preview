@@ -18,7 +18,9 @@
     "terms": "Terms",
     "agents": "Automation",
     "about": "About",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "portfolio": "Portfolio",
+    "request": "Send a request"
   },
   "hero": {
     "eyebrow": "POS materials · cardboard displays · print",
@@ -31,7 +33,15 @@
     "pause": "Pause",
     "play": "Play",
     "stepsLabel": "Assembly steps",
-    "steps": ["Shipping box", "Taking the stand out of the box", "Raising the shelves and lips", "Unfolding the sides and the base", "Fitting the header", "Putting the products on the shelves", "The stand is ready"]
+    "steps": [
+      "Shipping box",
+      "Taking the stand out of the box",
+      "Raising the shelves and lips",
+      "Unfolding the sides and the base",
+      "Fitting the header",
+      "Putting the products on the shelves",
+      "The stand is ready"
+    ]
   },
   "stats": [
     {
@@ -447,5 +457,116 @@
     "hintService": "The request goes straight to the POSMTRADE mailbox.",
     "badge": "Reply within one working day",
     "more": "Add quantity and a comment"
+  },
+  "hero3": {
+    "eyebrow": "Cardboard displays · POS materials · since 2004",
+    "title": "We make your product <em>stand out</em> on the shelf",
+    "lead": "Cardboard displays and POS materials: from design to delivery.",
+    "cta1": "Send a request",
+    "cta2": "Our work"
+  },
+  "intro": {
+    "eyebrow": "About us",
+    "title": "In POS materials since 2004",
+    "text": "We started producing POS materials in 2004, and in 2021 POSM TRADE was founded on that base. Our experienced team knows the craft and will help you find the right solution for your product. We design and manufacture cardboard displays, stands and other POS materials: from design to delivery.",
+    "facts": [
+      {
+        "value": "2004",
+        "label": "the year we started"
+      },
+      {
+        "value": "1,700+",
+        "label": "projects since 2021"
+      },
+      {
+        "value": "428",
+        "label": "projects in 2025"
+      }
+    ]
+  },
+  "production": {
+    "lead": "Since 2021 alone we have delivered over",
+    "count": 1700,
+    "suffix": "+",
+    "unit": "projects",
+    "photo": "Place for a production photo"
+  },
+  "clients": {
+    "eyebrow": "Clients",
+    "title": "Trusted by"
+  },
+  "portfolio": {
+    "eyebrow": "Portfolio",
+    "title": "Our work",
+    "text": "Displays and POS materials we designed and produced for brands and retail chains.",
+    "photo": "Place for a product photo"
+  },
+  "make": {
+    "eyebrow": "Products",
+    "title": "What we make",
+    "intro": "Every piece is designed for your product and the point of sale.",
+    "items": [
+      {
+        "icon": "floor",
+        "title": "Floor displays",
+        "text": "Floor-standing units with shelves for convenient, eye-catching merchandising."
+      },
+      {
+        "icon": "table",
+        "title": "Counter displays",
+        "text": "Tabletop units that present your product at the checkout or on the counter."
+      },
+      {
+        "icon": "tray",
+        "title": "Show boxes",
+        "text": "Compact display boxes that present the product right on the shelf."
+      },
+      {
+        "icon": "gift",
+        "title": "Gift boxes",
+        "text": "Boxes with shaped windows and handles for striking gift sets."
+      },
+      {
+        "icon": "barketa",
+        "title": "Pallet wraps",
+        "text": "Bold branded pallet surrounds that make your product stand out in store."
+      },
+      {
+        "icon": "pallet",
+        "title": "Pallet decorations",
+        "text": "3D elements that turn an ordinary pallet into a promotion zone."
+      },
+      {
+        "icon": "figure",
+        "title": "Standees and hard posters",
+        "text": "Life-size figures and rigid posters that draw attention to the brand."
+      },
+      {
+        "icon": "shelf",
+        "title": "Shelf stoppers, wobblers",
+        "text": "Shelf accents that stop the shopper's eye right at your product."
+      },
+      {
+        "icon": "decoration",
+        "title": "Decorations and 3D décor",
+        "text": "Themed store decoration and 3D characters for vivid promotion zones."
+      }
+    ]
+  },
+  "quote": {
+    "title": "Need a quote?",
+    "text": "Send us a photo of the product, its dimensions and the quantity, and we will propose a design and calculate the price.",
+    "button": "Send a request"
+  },
+  "request": {
+    "eyebrow": "Request",
+    "title": "Send a request",
+    "text": "Fill in the form — we will call you, propose a design and calculate the price. Product photos or artwork are easiest to send by e-mail.",
+    "mail": "Write with files",
+    "mailNote": "Photos, drawings or artwork — send them by e-mail to our manager:",
+    "mailSubject": "Request from the POSM TRADE website"
+  },
+  "footer3": {
+    "tagline": "Cardboard displays and POS materials: from design to delivery."
   }
 }

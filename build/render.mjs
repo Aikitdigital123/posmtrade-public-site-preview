@@ -11,6 +11,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "pages");
 const read = (p) => readFileSync(join(root, p), "utf8");
 const site = JSON.parse(read("src/content/site.json"));
+const clients = JSON.parse(read("src/content/clients.json"));
 const langs = ["uk", "cs", "en"];
 const t = Object.fromEntries(langs.map((l) => [l, JSON.parse(read(`src/content/${l}.json`))]));
 
@@ -47,11 +48,11 @@ function orderForm(c) {
   const o = c.order;
   // what the client needs: one tap on a chip (radio buttons), nothing chosen = "not said"
   const chip = (label) => `<label class="order-chip"><input type="radio" name="type" value="${esc(label)}"><span>${esc(label)}</span></label>`;
-  const types = [...c.projects.types.map((t) => t.label), o.other].map(chip).join("");
+  const types = [...c.make.items.map((t) => t.title), o.other].map(chip).join("");
   // floating label: the label sits in the field and moves up when the field has text (placeholder=" ")
   const field = (name, label, attrs, cls = "") =>
     `<label class="order-field${cls}"><input name="${name}" placeholder=" " data-label="${esc(label)}" ${attrs}><span>${esc(label)}</span></label>`;
-  return `<form class="order hero-in" style="--i:4" id="order" data-order data-to="${esc(site.orderEmail)}" data-subject="${esc(o.subject)}" data-required="${esc(o.required)}" data-sending="${esc(o.sending)}" data-from="${esc(o.fromName)}"${site.orderFormKey ? ` data-key="${esc(site.orderFormKey)}"` : ""} novalidate>
+  return `<form class="order reveal" id="order" data-order data-to="${esc(site.orderEmail)}" data-subject="${esc(o.subject)}" data-required="${esc(o.required)}" data-sending="${esc(o.sending)}" data-from="${esc(o.fromName)}"${site.orderFormKey ? ` data-key="${esc(site.orderFormKey)}"` : ""} novalidate>
           <div class="order-head">
             <h2 class="order-title">${esc(o.title)}</h2>
             <p class="order-badge"><span class="order-pulse" aria-hidden="true"></span>${esc(o.badge)}</p>
@@ -99,11 +100,8 @@ function orderForm(c) {
 function header(c, lang, dir, page) {
   const home = page === "index" ? "" : "index.html";
   const links = [
-    ["about", c.nav.about],
-    ["services", c.nav.services],
-    ["projects", c.nav.projects],
-    ["process", c.nav.process],
-    ["mockup", c.nav.mockup],
+    ["home", c.nav.home],
+    ["portfolio", c.nav.portfolio],
     ["agents", c.nav.agents],
     ["contact", c.nav.contact],
   ]
@@ -114,11 +112,11 @@ function header(c, lang, dir, page) {
   <div class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header" data-header>
     <a class="brand" href="index.html" aria-label="POSMTRADE — ${esc(c.nav.home)}">
-      <img src="${site.logo}" alt="" width="40" height="40"><span>POSMTRADE</span>
+      <img src="/brand/logo.svg" alt="POSM TRADE" width="168" height="37">
     </a>
     <nav class="main-nav" id="main-nav" aria-label="${esc(c.nav.menu)}">${links}</nav>
     <div class="header-tools">
-      <a class="button small order-link" href="${home}#order">${esc(c.order.nav)}</a>
+      <a class="button small order-link" href="${home}#request">${esc(c.nav.request)}</a>
       <nav class="language-switch" aria-label="Language">${langSwitch(lang, dir, page)}</nav>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
         <span class="sr-only">${esc(c.nav.menu)}</span><span></span><span></span>
@@ -131,8 +129,8 @@ function footer(c) {
   return `
   <footer class="site-footer">
     <div class="footer-brand">
-      <img src="${site.logo}" alt="" width="32" height="32">
-      <div><strong>POSMTRADE</strong><p>${esc(c.footer.tagline)}</p></div>
+      <img src="/brand/logo-inverse.svg" alt="POSM TRADE" width="160" height="35">
+      <p>${esc(c.footer3.tagline)}</p>
     </div>
     <nav aria-label="Footer">
       <a href="index.html">${esc(c.nav.home)}</a>
@@ -373,23 +371,56 @@ function home(c, lang) {
       </div>
       <div class="contact-more">${others}<div class="depts">${departments}</div></div>`;
 
+  // Brandbook 3.0 redesign (Pankevych 2026-12-10, pravky.pdf): hero, about, production, clients, portfolio,
+  // what we make (3 × 3), digital assistants, request, contacts.
+  const facts = c.intro.facts
+    .map((f, i) => `<div class="fact reveal" style="--i:${i}"><strong>${esc(f.value)}</strong><span>${esc(f.label)}</span></div>`)
+    .join("");
+  const clientLogos = clients
+    .map(
+      (l, i) => `<li class="client reveal" style="--i:${i % 7}"><img src="/clients/${l.key}.webp" alt="${esc(l.name)}" width="${l.w}" height="${l.h}" loading="lazy"></li>`,
+    )
+    .join("");
+  const photoSlot = (label, cls = "") =>
+    `<div class="photo-slot${cls}"><span class="frame-tl" aria-hidden="true"></span><span class="frame-br" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/></svg><span>${esc(label)}</span></div>`;
+  const works = c.projects.showcase.items
+    .map(
+      (p, i) => `<figure class="work work-${i} reveal" style="--i:${i}">
+          <img src="/projects/${p.key}-store.webp" alt="${esc(p.name)} — ${esc(p.type)}" width="800" height="1000" loading="lazy">
+          <figcaption><b>${esc(p.type)}</b><span>${esc(p.size)}</span></figcaption>
+        </figure>`,
+    )
+    .join("");
+  const slots = [3, 4, 5].map((i) => `<div class="work work-${i} reveal" style="--i:${i}">${photoSlot(c.portfolio.photo)}</div>`).join("");
+  const make = c.make.items
+    .map(
+      (m, i) => `<article class="make-card reveal" style="--i:${i % 3}">
+          <div class="make-art">${(icons[m.icon] ?? "").replaceAll("iso-shadow-", `iso-shadow-m${i}-`)}</div>
+          <span class="make-num">${String(i + 1).padStart(2, "0")}</span>
+          <h3>${esc(m.title)}</h3>
+          <p>${esc(m.text)}</p>
+        </article>`,
+    )
+    .join("");
+  const manager = site.people.find((p) => p.group === "sales" && p.email.startsWith("o."));
+  const mailto = `mailto:${manager.email}?subject=${encodeURIComponent(c.request.mailSubject)}`;
+
   return `
   <main id="content">
-    <section class="hero">
-      <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="dieline"></span><span class="spot"></span></div>
+    <section class="hero hero3" id="home">
+      <div class="hero3-bg" aria-hidden="true"><span class="hero3-glow"></span><span class="hero3-grid-lines"></span></div>
       <div class="hero-copy">
-        <p class="eyebrow hero-in" style="--i:0">${c.hero.eyebrow
-          .split(" · ")
-          .map((t) => `<span class="eb-seg">${esc(t)}</span>`)
-          .join("")}</p>
-        <h1 class="split">${words(c.hero.title)}</h1>
-        <p class="lead hero-in" style="--i:3">${esc(c.hero.lead)}</p>
-        ${orderForm(c)}
+        <p class="eyebrow mono hero-in" style="--i:0"><span class="dot" aria-hidden="true"></span>${esc(c.hero3.eyebrow)}</p>
+        <h1 class="split">${words(c.hero3.title)}</h1>
+        <p class="lead hero-in" style="--i:3">${esc(c.hero3.lead)}</p>
+        <div class="hero3-actions hero-in" style="--i:4">
+          <a class="button lime magnetic" href="#request">${esc(c.hero3.cta1)}<span class="arrow" aria-hidden="true">→</span></a>
+          <a class="button outline-light" href="#portfolio">${esc(c.hero3.cta2)}</a>
+        </div>
       </div>
       <div class="hero-visual">
         <div class="stand-stage" data-stand3d>
           <div class="stand3d" aria-hidden="true"></div>
-          <ol class="stand-steps" aria-hidden="true">${c.hero.steps.map((t, i) => `<li><span>${i + 1}/${c.hero.steps.length}</span>${esc(t)}</li>`).join("")}</ol>
           <span class="chip chip-1" aria-hidden="true">3D</span>
           <span class="chip chip-2" aria-hidden="true">CMYK</span>
           <span class="chip chip-3" aria-hidden="true">✓</span>
@@ -402,105 +433,66 @@ function home(c, lang) {
           </div>
         </div>
       </div>
-      <a class="scroll-hint" href="#services" aria-label="${esc(c.hero.ctaPrimary)}"><span></span></a>
+      <a class="scroll-hint" href="#about" aria-label="${esc(c.intro.title)}"><span></span></a>
     </section>
 
-    <section class="stats" aria-label="POSMTRADE">${stats}</section>
+    <section class="section intro3" id="about">
+      <div class="intro3-head reveal">
+        <p class="eyebrow mono">${esc(c.intro.eyebrow)}</p>
+        <h2 class="framed split">${words(c.intro.title)}</h2>
+      </div>
+      <div class="intro3-body">
+        <p class="intro3-text reveal">${esc(c.intro.text)}</p>
+        <div class="facts">${facts}</div>
+      </div>
+    </section>
 
-    <section class="section about" id="about">
+    <section class="production3" aria-label="${esc(c.production.lead)}">
+      <div class="production3-media reveal">${photoSlot(c.production.photo, " photo-slot-dark")}</div>
+      <div class="production3-card reveal">
+        <p>${esc(c.production.lead)}</p>
+        <strong><span data-count="${c.production.count}">${c.production.count}</span><em>${esc(c.production.suffix)}</em></strong>
+        <span>${esc(c.production.unit)}</span>
+      </div>
+    </section>
+
+    <section class="section clients3" id="clients">
+      <div class="section-heading center reveal">
+        <p class="eyebrow mono">${esc(c.clients.eyebrow)}</p>
+        <h2 class="split">${words(c.clients.title)}</h2>
+      </div>
+      <ul class="client-grid">${clientLogos}</ul>
+    </section>
+
+    <section class="section portfolio3" id="portfolio">
       <div class="section-heading reveal">
-        <p class="eyebrow">${esc(c.about.eyebrow)}</p>
-        <h2 class="split">${words(c.about.title)}</h2>
-        <p class="section-intro">${esc(c.about.intro)}</p>
+        <p class="eyebrow mono">${esc(c.portfolio.eyebrow)}</p>
+        <h2 class="split">${words(c.portfolio.title)}</h2>
+        <p class="section-intro">${esc(c.portfolio.text)}</p>
       </div>
-      <div class="why-grid bento">
-        <figure class="bento-photo reveal">
-          <img src="/projects/bobsnail-store.webp" alt="Bob Snail" width="800" height="1000" loading="lazy">
-          <figcaption>${esc(c.about.card)}</figcaption>
-        </figure>
-        ${why}
-        <a class="bento-cta reveal" href="#projects"><span>${esc(c.about.more)}</span><span class="arrow" aria-hidden="true">→</span></a>
-      </div>
+      <div class="works">${works}${slots}</div>
     </section>
 
-    <section class="showroom" id="showroom" data-showroom>
-      <div class="showroom-head reveal">
-        <p class="eyebrow">${esc(c.showroom.eyebrow)}</p>
-        <h2 class="split">${words(c.showroom.title)}</h2>
-        <p>${esc(c.showroom.text)}</p>
-      </div>
-      <div class="showroom-row">
-        ${c.projects.showcase.items
-          .map(
-            (p, i) => `<figure class="showroom-item" style="--i:${i}" data-speed="${[0.06, -0.05, 0.1][i % 3]}">
-          <img src="/projects/${p.key}-store.webp" alt="${esc(p.name)} — ${esc(p.type)}" width="800" height="1000" loading="lazy">
-          <figcaption><b>${esc(p.name)}</b><span>${esc(p.type)}</span></figcaption>
-        </figure>`,
-          )
-          .join("")}
-      </div>
-    </section>
-
-    <section class="section" id="services">
+    <section class="section make3" id="products">
       <div class="section-heading reveal">
-        <p class="eyebrow">${esc(c.services.eyebrow)}</p>
-        <h2 class="split">${words(c.services.title)}</h2>
-        <p class="section-intro">${esc(c.services.intro)}</p>
+        <p class="eyebrow mono">${esc(c.make.eyebrow)}</p>
+        <h2 class="split">${words(c.make.title)}</h2>
+        <p class="section-intro">${esc(c.make.intro)}</p>
       </div>
-      <div class="service-grid">${services}</div>
-    </section>
-
-    <section class="section" id="projects">
-      <div class="section-heading reveal">
-        <p class="eyebrow">${esc(c.projects.eyebrow)}</p>
-        <h2 class="split">${words(c.projects.title)}</h2>
-        <p class="section-intro">${esc(c.projects.intro)}</p>
-      </div>
-      <div class="proj reveal" data-projects>
-        <div class="proj-tabs" role="tablist">${tabs}</div>
-        <div class="proj-stage">${panels}</div>
-      </div>
-      <div class="cases">
-        <div class="cases-head reveal"><h3>${esc(sc.title)}</h3><span>${esc(sc.hint)}</span></div>
-        <div class="cases-grid">${showcase}</div>
-      </div>
-      <div class="years reveal">
-        <div class="years-head"><h3>${esc(c.projects.yearsTitle)}</h3><span>${esc(c.projects.yearsNote)}</span></div>
-        <div class="years-chart">${bars}</div>
-      </div>
-    </section>
-
-    <div class="marquee" aria-hidden="true"><div class="marquee-track">${materials}${materials}</div></div>
-
-    <section class="section" id="process">
-      <div class="section-heading reveal">
-        <p class="eyebrow">${esc(c.process.eyebrow)}</p>
-        <h2 class="split">${words(c.process.title)}</h2>
-      </div>
-      <ol class="steps" data-steps><span class="steps-line" aria-hidden="true"><span></span></span>${steps}</ol>
-    </section>
-
-    <section class="section mockup" id="mockup">
-      <div class="mockup-copy reveal">
-        <p class="eyebrow">${esc(c.mockup.eyebrow)}</p>
-        <h2 class="split">${words(c.mockup.title)}</h2>
-        <p>${esc(c.mockup.text)}</p>
-        <ul class="check-list">${points}</ul>
-      </div>
-      <div class="mockup-stage reveal">${dieline}</div>
+      <div class="make-grid">${make}</div>
     </section>
 
     <section class="section automation" id="agents">
       <div class="section-heading reveal">
-        <p class="eyebrow">${esc(c.agents.eyebrow)}</p>
+        <p class="eyebrow mono">${esc(c.agents.eyebrow)}</p>
         <h2 class="split">${words(c.agents.title)}</h2>
         <p class="section-intro">${esc(c.agents.intro)}</p>
         <p class="proven-badge"><span aria-hidden="true">✓</span>${esc(c.agents.proven)}</p>
       </div>
       <div class="agent-grid">${agents}</div>
       <div class="agents-cta reveal">
-        <div><h3>${esc(c.agents.cta.title)}</h3><p>${esc(c.agents.cta.text)}</p></div>
-        <a class="button" href="#contact">${esc(c.agents.cta.button)}<span class="arrow" aria-hidden="true">→</span></a>
+        <div><h3>${esc(c.quote.title)}</h3><p>${esc(c.quote.text)}</p></div>
+        <a class="button lime" href="#request">${esc(c.quote.button)}<span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <h3 class="principles-title reveal split">${words(c.agents.principlesTitle)}</h3>
       <div class="auto-grid">${auto}</div>
@@ -508,24 +500,23 @@ function home(c, lang) {
         <a href="privacy.html">${esc(c.agents.privacyLink)}</a> · <a href="terms.html">${esc(c.agents.termsLink)}</a></p>
     </section>
 
-    <section class="section faq" id="faq">
-      <div class="section-heading reveal">
-        <p class="eyebrow">${esc(c.faq.eyebrow)}</p>
-        <h2 class="split">${words(c.faq.title)}</h2>
+    <section class="request3" id="request">
+      <div class="request3-copy reveal">
+        <p class="eyebrow mono"><span class="dot" aria-hidden="true"></span>${esc(c.request.eyebrow)}</p>
+        <h2 class="split">${words(c.request.title)}</h2>
+        <p>${esc(c.request.text)}</p>
+        <div class="request3-mail">
+          <p>${esc(c.request.mailNote)}</p>
+          <a class="button outline-light" href="${esc(mailto)}">${ICON_MAIL}${esc(c.request.mail)}</a>
+          <span class="request3-addr">${esc(manager.email)}</span>
+        </div>
       </div>
-      <div class="faq-list">${faq}</div>
-    </section>
-
-    <section class="section cta-band-wrap">
-      <div class="cta-band reveal">
-        <div><h2>${esc(c.cta.title)}</h2><p>${esc(c.cta.text)}</p></div>
-        <a class="button magnetic" href="#order">${esc(c.cta.button)}<span class="arrow" aria-hidden="true">→</span></a>
-      </div>
+      ${orderForm(c)}
     </section>
 
     <section class="section contact" id="contact">
       <div class="contact-card reveal">
-        <p class="eyebrow">${esc(c.contact.eyebrow)}</p>
+        <p class="eyebrow mono">${esc(c.contact.eyebrow)}</p>
         <h2 class="split">${words(c.contact.title)}</h2>
         <p>${esc(c.contact.text)}</p>
       </div>
@@ -565,12 +556,12 @@ function render({ lang, dir }, page) {
   ${alternates}
   <link rel="alternate" hreflang="x-default" href="${SITE}${pathOf("uk", page)}">
   <meta property="og:url" content="${SITE}${pathOf(lang, page)}">
-  <meta name="theme-color" content="#0a8fd0">
+  <meta name="theme-color" content="#252446">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <title>${esc(title)}</title>
-  <link rel="icon" type="image/png" href="${site.logo}">
-  <link rel="apple-touch-icon" href="${site.logo}">
+  <link rel="icon" type="image/svg+xml" href="/brand/mark.svg">
+  <link rel="apple-touch-icon" href="/brand/mark-180.png">
   <script type="module" src="${up}../src/main.js"></script>
 </head>
 <body class="page-${page}">

@@ -24,7 +24,10 @@ and to anyone working here by hand.
 | Contact people (Marina, Gergel), office phone and address, logo path | `src/content/site.json` → `people`, `office` |
 | Projects section: types and counts | `projects.types` in the three JSON files; per-year numbers in `site.json` → `projectsByYear` (from `~/Data/Posmtrade/Znalosti/projekty.db`, rows `druh='projekt'`) |
 | Privacy policy / terms text | `src/content/legal/<lang>-privacy.html`, `<lang>-terms.html` |
-| Colours, fonts, spacing, animations | `src/styles/main.css` (colours are tokens on `:root`) |
+| Colours, fonts, spacing, animations | `src/styles/brand3.css` (brandbook 3.0 tokens and the new sections, loaded after `src/styles/main.css`) |
+| Logo, favicon (brandbook 3.0) | `public/brand/logo.svg` (on white), `logo-inverse.svg` (on navy), `mark.svg` / `mark-180.png` (favicon) – from the approved file, never redrawn |
+| «Нам довіряють» client logos | `public/clients/<key>.webp` + `src/content/clients.json` (cut from `logo_comp.pdf`, Pankevych 2026-12-10) |
+| «Що ми виготовляємо» (9 products) | `make.items` in the three JSON files (`icon` = scene key in `build/icons.mjs`) |
 | Product illustrations (services cards, projects) | isometric 3D scenes in `build/scenes.mjs` (renderer `build/iso.mjs`), mapped to keys in `build/icons.mjs` (key = `icon` in the JSON). Owner wants them detailed like the 3D stand, never flat schematic icons |
 | Automation section (task cards, call to action) | `agents` in the three JSON files; icons in `build/agent-icons.mjs` (key = `icon`) |
 | Recently delivered stands (carousel) | `projects.showcase` in the JSON files (`views`, `prev`, `next` = carousel labels); images `public/projects/<key>-right.webp`, `-front.webp`, `-back.webp` (the three views of Макетчик's client sheet 2, cropped, transparent, 640×800 WebP) |

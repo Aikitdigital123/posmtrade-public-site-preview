@@ -1,4 +1,5 @@
-// Marina 2026-12-10: order form visible at once in the hero; tabletop displays tab shows the same drawing/text as the service card.
+// Order form: since the brandbook 3.0 layout (Pankevych 2026-12-10) in the «Надіслати запит» section, reached from the
+// header button, the hero button and «Потрібен прорахунок?»; the chips are the nine products of «Що ми виготовляємо».
 import { expect, test } from "@playwright/test";
 
 // Tests never reach the real form service: every call is answered here or blocked.
@@ -6,16 +7,13 @@ test.beforeEach(async ({ page }) => {
   await page.route("https://api.web3forms.com/**", (route) => route.abort());
 });
 
-test("order form is visible on the first screen and builds the e-mail", async ({ page }) => {
+test("the hero button opens the request form and the form builds the e-mail", async ({ page }) => {
   for (const dir of ["", "cs/", "en/"]) {
     await page.goto(dir);
-    const form = page.locator("#order");
-    await expect(form).toBeVisible();
-    const box = await form.locator(".order-title").boundingBox();
-    expect(box.y).toBeLessThan(page.viewportSize().height);
-    await expect(page.locator(".order-link")).toBeVisible();
+    await page.locator(".hero3-actions a[href='#request']").click();
+    await expect(page.locator("#order .order-title")).toBeInViewport();
   }
-  await page.goto("");
+  await page.goto("#request");
   const form = page.locator("#order");
   await form.evaluate((f) => delete f.dataset.key); // the e-mail-app path
   await form.locator(".order-send").click();
@@ -24,8 +22,8 @@ test("order form is visible on the first screen and builds the e-mail", async ({
   await form.locator('[name="name"]').fill("Тест");
   await form.locator('[name="contact"]').fill("+380 00 000 00 00");
   // what is needed: one tap on a chip; quantity and comment are behind "add quantity and comment"
-  await form.locator(".order-chip", { hasText: "Настільні дисплеї" }).click();
-  await expect(form.locator('[name="type"]:checked')).toHaveValue("Настільні дисплеї");
+  await form.locator(".order-chip", { hasText: "Баркети" }).click();
+  await expect(form.locator('[name="type"]:checked')).toHaveValue("Баркети");
   await expect(form.locator('[name="qty"]')).toBeHidden();
   await form.locator(".order-more summary").click();
   await form.locator('[name="qty"]').fill("50");
@@ -35,7 +33,7 @@ test("order form is visible on the first screen and builds the e-mail", async ({
   expect(href).toMatch(/^mailto:posmtrade\.office@gmail\.com\?subject=/);
   const body = decodeURIComponent(href.split("body=")[1]);
   expect(body).toContain("Ім’я: Тест");
-  expect(body).toContain("Що потрібно: Настільні дисплеї");
+  expect(body).toContain("Що потрібно: Баркети");
   expect(body).toContain("Кількість, шт.: 50");
   // confirmation with the address and the copy fallback; "fill in again" brings the fields back
   await expect(form.locator(".order-done")).toBeVisible();
@@ -49,7 +47,7 @@ test("order form is visible on the first screen and builds the e-mail", async ({
 test("order form: chips fit the phone without a sideways page scroll, nothing chosen = no type in the e-mail", async ({ page }) => {
   await page.goto("");
   const form = page.locator("#order");
-  await expect(form.locator(".order-chip")).toHaveCount(9);
+  await expect(form.locator(".order-chip")).toHaveCount(10);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
   const box = await form.boundingBox();
@@ -60,17 +58,6 @@ test("order form: chips fit the phone without a sideways page scroll, nothing ch
   await form.locator(".order-send").click();
   const body = decodeURIComponent((await form.getAttribute("data-mailto")).split("body=")[1]);
   expect(body).toBe("Ім’я: Тест\nТелефон або e-mail: test@example.com");
-});
-
-test("tabletop displays tab: same drawing and text as the service card", async ({ page }) => {
-  await page.goto("");
-  await page.locator("#pt-table").click();
-  const panel = page.locator("#pp-table");
-  await expect(panel).toBeVisible();
-  await expect(panel.locator("svg")).toHaveAttribute("data-iso", "table");
-  const card = page.locator(".service-card", { hasText: "Настільні дисплеї" });
-  await expect(panel.locator("p")).toHaveText(await card.locator("p").innerText());
-  await expect(page.locator("#projects")).not.toContainText("Баркет");
 });
 
 test("with a Web3Forms key the request is sent to the service; when it fails the e-mail app opens", async ({ page }) => {
@@ -106,10 +93,15 @@ test("with a Web3Forms key the request is sent to the service; when it fails the
   expect(payload.replyto).toBeUndefined();
 });
 
-test("the banner «have a product to show?» leads to the order form", async ({ page }) => {
+test("«need a quote?» and the header button lead to the request form", async ({ page, isMobile }) => {
   await page.goto("");
-  await page.locator(".cta-band .button").click();
+  await page.locator(".agents-cta .button").click();
   await expect(page.locator("#order .order-title")).toBeInViewport();
   const border = await page.locator(".order-send").evaluate((b) => getComputedStyle(b).borderTopWidth);
   expect(border).toBe("0px");
+  if (!isMobile) {
+    await page.goto("");
+    await page.locator(".order-link").click();
+    await expect(page.locator("#order .order-title")).toBeInViewport();
+  }
 });

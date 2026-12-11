@@ -1,0 +1,212 @@
+[
+ {
+  "key": "obolon",
+  "name": "Оболонь",
+  "w": 263,
+  "h": 128
+ },
+ {
+  "key": "silpo",
+  "name": "Сільпо",
+  "w": 320,
+  "h": 124
+ },
+ {
+  "key": "roshen",
+  "name": "Roshen",
+  "w": 320,
+  "h": 76
+ },
+ {
+  "key": "reckitt",
+  "name": "Reckitt",
+  "w": 249,
+  "h": 128
+ },
+ {
+  "key": "goodwine",
+  "name": "Goodwine",
+  "w": 320,
+  "h": 85
+ },
+ {
+  "key": "royal-canin",
+  "name": "Royal Canin",
+  "w": 320,
+  "h": 112
+ },
+ {
+  "key": "mhp",
+  "name": "МХП",
+  "w": 86,
+  "h": 128
+ },
+ {
+  "key": "dr-oetker",
+  "name": "Dr. Oetker",
+  "w": 194,
+  "h": 128
+ },
+ {
+  "key": "nestle",
+  "name": "Nestlé",
+  "w": 320,
+  "h": 86
+ },
+ {
+  "key": "nemiroff",
+  "name": "Nemiroff",
+  "w": 169,
+  "h": 128
+ },
+ {
+  "key": "pg",
+  "name": "P&G",
+  "w": 293,
+  "h": 128
+ },
+ {
+  "key": "eco-snack",
+  "name": "Eco Snack",
+  "w": 83,
+  "h": 128
+ },
+ {
+  "key": "henkel",
+  "name": "Henkel",
+  "w": 229,
+  "h": 128
+ },
+ {
+  "key": "bayadera",
+  "name": "Bayadera Group",
+  "w": 320,
+  "h": 70
+ },
+ {
+  "key": "unilever",
+  "name": "Unilever",
+  "w": 115,
+  "h": 128
+ },
+ {
+  "key": "loreal",
+  "name": "L’Oréal Paris",
+  "w": 320,
+  "h": 85
+ },
+ {
+  "key": "askania-pak",
+  "name": "Асканія-Пак",
+  "w": 320,
+  "h": 72
+ },
+ {
+  "key": "beiersdorf",
+  "name": "Beiersdorf",
+  "w": 320,
+  "h": 53
+ },
+ {
+  "key": "carlsberg",
+  "name": "Carlsberg Ukraine",
+  "w": 206,
+  "h": 128
+ },
+ {
+  "key": "bob-snail",
+  "name": "Bob Snail",
+  "w": 320,
+  "h": 78
+ },
+ {
+  "key": "coca-cola",
+  "name": "Coca-Cola",
+  "w": 320,
+  "h": 103
+ },
+ {
+  "key": "sc-johnson",
+  "name": "SC Johnson",
+  "w": 320,
+  "h": 106
+ },
+ {
+  "key": "mars",
+  "name": "Mars",
+  "w": 320,
+  "h": 93
+ },
+ {
+  "key": "pepsico",
+  "name": "PepsiCo",
+  "w": 320,
+  "h": 74
+ },
+ {
+  "key": "nutricia",
+  "name": "Nutricia",
+  "w": 320,
+  "h": 106
+ },
+ {
+  "key": "winetime",
+  "name": "Winetime",
+  "w": 320,
+  "h": 50
+ },
+ {
+  "key": "lego",
+  "name": "LEGO",
+  "w": 128,
+  "h": 128
+ },
+ {
+  "key": "ferrero-rocher",
+  "name": "Ferrero Rocher",
+  "w": 320,
+  "h": 114
+ },
+ {
+  "key": "purina",
+  "name": "Purina",
+  "w": 320,
+  "h": 64
+ },
+ {
+  "key": "novus",
+  "name": "Novus",
+  "w": 320,
+  "h": 71
+ },
+ {
+  "key": "bic",
+  "name": "BIC",
+  "w": 320,
+  "h": 91
+ },
+ {
+  "key": "adastra",
+  "name": "Adastra Cinema",
+  "w": 320,
+  "h": 83
+ },
+ {
+  "key": "biopharma",
+  "name": "Biopharma",
+  "w": 320,
+  "h": 53
+ },
+ {
+  "key": "promo-service",
+  "name": "Promo Service",
+  "w": 296,
+  "h": 128
+ },
+ {
+  "key": "green-light-films",
+  "name": "Green Light Films",
+  "w": 320,
+  "h": 51
+ }
+]

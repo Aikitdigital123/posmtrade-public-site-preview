@@ -8,9 +8,9 @@ const report = checkScenes();
 test.describe("illustration geometry", () => {
   test.skip(({ isMobile }) => isMobile, "model checks run once");
 
-  test("all twelve scenes exist", () => {
+  test("all thirteen scenes exist", () => {
     expect(Object.keys(report).sort()).toEqual(
-      ["barketa", "box", "cube", "decoration", "figure", "floor", "label", "pallet", "shelf", "table", "topper", "tray"].sort(),
+      ["barketa", "box", "cube", "decoration", "figure", "floor", "label", "pallet", "shelf", "table", "topper", "tray", "gift"].sort(),
     );
   });
 

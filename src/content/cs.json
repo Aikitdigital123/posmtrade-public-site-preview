@@ -18,7 +18,9 @@
     "terms": "Podmínky",
     "agents": "Automatizace",
     "about": "O nás",
-    "faq": "Otázky a odpovědi"
+    "faq": "Otázky a odpovědi",
+    "portfolio": "Portfolio",
+    "request": "Poslat poptávku"
   },
   "hero": {
     "eyebrow": "POS materiály · kartonové displeje · tisk",
@@ -31,7 +33,15 @@
     "pause": "Pozastavit",
     "play": "Přehrát",
     "stepsLabel": "Kroky skládání",
-    "steps": ["Přepravní krabice", "Vyjímáme stojan z krabice", "Zvedáme police a lišty", "Rozkládáme bočnice a sokl", "Nasazujeme hlavičku", "Rozkládáme zboží na police", "Stojan je hotový"]
+    "steps": [
+      "Přepravní krabice",
+      "Vyjímáme stojan z krabice",
+      "Zvedáme police a lišty",
+      "Rozkládáme bočnice a sokl",
+      "Nasazujeme hlavičku",
+      "Rozkládáme zboží na police",
+      "Stojan je hotový"
+    ]
   },
   "stats": [
     {
@@ -447,5 +457,116 @@
     "hintService": "Poptávka přijde přímo do pošty POSMTRADE.",
     "badge": "Odpověď během pracovního dne",
     "more": "Přidat počet kusů a poznámku"
+  },
+  "hero3": {
+    "eyebrow": "Kartonové displeje · POS materiály · od roku 2004",
+    "title": "Uděláme váš výrobek <em>viditelným</em> v regálu",
+    "lead": "Kartonové displeje a POS materiály: od konstrukce po doručení.",
+    "cta1": "Poslat poptávku",
+    "cta2": "Naše práce"
+  },
+  "intro": {
+    "eyebrow": "O nás",
+    "title": "V POS materiálech od roku 2004",
+    "text": "POS materiály vyrábíme od roku 2004 a v roce 2021 na tomto základě vznikla společnost POSM TRADE. Pracuje u nás zkušený tým, který svému oboru rozumí a pomůže najít dobré řešení pro váš výrobek. Navrhujeme a vyrábíme kartonové displeje, stojany a další POS materiály: od konstrukce po doručení.",
+    "facts": [
+      {
+        "value": "2004",
+        "label": "rok, kdy jsme začali"
+      },
+      {
+        "value": "1 700+",
+        "label": "projektů od roku 2021"
+      },
+      {
+        "value": "428",
+        "label": "projektů v roce 2025"
+      }
+    ]
+  },
+  "production": {
+    "lead": "Jen od roku 2021 jsme realizovali přes",
+    "count": 1700,
+    "suffix": "+",
+    "unit": "projektů",
+    "photo": "Místo pro fotografii výroby"
+  },
+  "clients": {
+    "eyebrow": "Klienti",
+    "title": "Důvěřují nám"
+  },
+  "portfolio": {
+    "eyebrow": "Portfolio",
+    "title": "Naše práce",
+    "text": "Displeje a POS materiály, které jsme navrhli a vyrobili pro značky a obchodní řetězce.",
+    "photo": "Místo pro fotografii výrobku"
+  },
+  "make": {
+    "eyebrow": "Produkty",
+    "title": "Co vyrábíme",
+    "intro": "Každý výrobek navrhujeme pro vaše zboží a místo prodeje.",
+    "items": [
+      {
+        "icon": "floor",
+        "title": "Displeje",
+        "text": "Podlahové konstrukce s policemi pro pohodlné a výrazné vystavení zboží."
+      },
+      {
+        "icon": "table",
+        "title": "Pultové displeje",
+        "text": "Stolní konstrukce, které zboží výhodně představí u pokladny nebo na pultu."
+      },
+      {
+        "icon": "tray",
+        "title": "Showboxy",
+        "text": "Kompaktní vitrínové krabice pro atraktivní prezentaci zboží přímo v regálu."
+      },
+      {
+        "icon": "gift",
+        "title": "Dárkové krabice",
+        "text": "Krabice s tvarovanými okénky a uchy pro efektní dárková balení."
+      },
+      {
+        "icon": "barketa",
+        "title": "Paletové obaly",
+        "text": "Výrazný značkový obal palety, který vaše zboží v prodejně odliší."
+      },
+      {
+        "icon": "pallet",
+        "title": "Paletové dekorace",
+        "text": "Prostorové prvky, které z obyčejné palety udělají nápadnou promo zónu."
+      },
+      {
+        "icon": "figure",
+        "title": "Postavy a hardpostery",
+        "text": "Výrazné postavy v životní velikosti a pevné postery, které přitahují pozornost ke značce."
+      },
+      {
+        "icon": "shelf",
+        "title": "Stoppery a woblery",
+        "text": "Akcentové prvky v regálu, které zastaví pohled zákazníka u výrobku."
+      },
+      {
+        "icon": "decoration",
+        "title": "Dekorace a 3D dekorace",
+        "text": "Tematická výzdoba prodejen a prostorové postavy pro výrazné promo zóny."
+      }
+    ]
+  },
+  "quote": {
+    "title": "Potřebujete kalkulaci?",
+    "text": "Pošlete fotografii výrobku, jeho rozměry a počet kusů – navrhneme konstrukci a spočítáme cenu.",
+    "button": "Poslat poptávku"
+  },
+  "request": {
+    "eyebrow": "Poptávka",
+    "title": "Poslat poptávku",
+    "text": "Vyplňte formulář – zavoláme vám, navrhneme konstrukci a spočítáme cenu. Fotografii výrobku nebo podklady můžete poslat e-mailem.",
+    "mail": "Napsat s přílohami",
+    "mailNote": "Fotografie, výkresy nebo grafiku pošlete e-mailem manažerovi:",
+    "mailSubject": "Poptávka z webu POSM TRADE"
+  },
+  "footer3": {
+    "tagline": "Kartonové displeje a POS materiály: od konstrukce po doručení."
   }
 }

@@ -1,6 +1,8 @@
 import "@fontsource-variable/manrope";
-import "@fontsource-variable/unbounded";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
 import "./styles/main.css";
+import "./styles/brand3.css";
 import { initStand3d } from "./stand3d.js";
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

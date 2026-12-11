@@ -151,7 +151,7 @@ export function buildModel() {
         B.l,
         [(-s * B.w) / 4, B.t / 2, 0],
         { t: s > 0 ? "p-carton p-carton-lid" : "p-carton p-carton-lid p-carton-lid-l", u: "p-carton-in", edge: "p-carton-cut" },
-        { t: "<i></i><b>POSMTRADE</b>" },
+        { t: "<i></i><b>POSM TRADE</b>" },
       ),
       (t) => [{ rz: -s * 125 * RAD * at(t, TL.open[s]) }, { t: [(s * B.w) / 2, B.h, B.z] }],
     );
@@ -211,7 +211,7 @@ export function buildModel() {
   const hy = HEADER.bottom + HEADER.h / 2;
   const hz = ZP + 3.5;
   const header = [
-    { cls: "p-topper", w: D.W, h: HEADER.h, m: tr(0, 0, HEADER.t / 2), html: "<i></i><b>POSMTRADE</b><u></u>" },
+    { cls: "p-topper", w: D.W, h: HEADER.h, m: tr(0, 0, HEADER.t / 2), html: "<i></i><b>POSM TRADE</b><u></u>" },
     { cls: "p-topper-rear", w: D.W, h: HEADER.h, m: mul(tr(0, 0, -HEADER.t / 2), ry(Math.PI)), html: "" },
   ];
   header.box = { c: [0, 0, 0], h: [D.W / 2, HEADER.h / 2, HEADER.t / 2] };

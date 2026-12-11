@@ -2,12 +2,14 @@
 import { expect, test } from "@playwright/test";
 
 const LANGS = [
-  { dir: "", lang: "uk", menu: "Проєкти", copied: "Скопійовано" },
-  { dir: "cs/", lang: "cs", menu: "Projekty", copied: "Zkopírováno" },
-  { dir: "en/", lang: "en", menu: "Projects", copied: "Copied" },
+  { dir: "", lang: "uk", menu: "Портфоліо", copied: "Скопійовано" },
+  { dir: "cs/", lang: "cs", menu: "Portfolio", copied: "Zkopírováno" },
+  { dir: "en/", lang: "en", menu: "Portfolio", copied: "Copied" },
 ];
 const PAGES = ["index.html", "privacy.html", "terms.html"];
-const SECTIONS = ["about", "services", "projects", "process", "mockup", "agents", "contact"];
+// brandbook 3.0 layout (Pankevych 2026-12-10): menu = home, portfolio, automation, contacts (+ «send a request» button)
+const MENU = ["home", "portfolio", "agents", "contact"];
+const SECTIONS = ["home", "about", "clients", "portfolio", "products", "agents", "request", "contact"];
 
 // Collects page errors and console errors during a test.
 function watchErrors(page) {
@@ -54,7 +56,8 @@ for (const L of LANGS) {
     test("menu links lead to existing sections", async ({ page }) => {
       await page.goto(L.dir);
       const hrefs = await page.locator(".main-nav a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-      expect(hrefs.map((h) => h.slice(1))).toEqual(SECTIONS);
+      expect(hrefs.map((h) => h.slice(1))).toEqual(MENU);
+      await expect(page.locator(".order-link")).toHaveAttribute("href", "#request");
       await expect(page.locator(".main-nav")).toContainText(L.menu);
     });
 
@@ -68,12 +71,14 @@ for (const L of LANGS) {
 }
 
 test.describe("header", () => {
-  test("logo always; the POSMTRADE text next to it on desktop, hidden on a phone", async ({ page, isMobile }) => {
+  test("the approved POSM TRADE logo (brandbook 3.0) is always visible", async ({ page }) => {
     await page.goto("");
     await page.waitForTimeout(1500);
-    await expect(page.locator(".brand img")).toBeVisible();
-    if (isMobile) await expect(page.locator(".brand span")).toBeHidden();
-    else await expect(page.locator(".brand span")).toBeVisible();
+    const logo = page.locator(".brand img");
+    await expect(logo).toBeVisible();
+    await expect(logo).toHaveAttribute("src", /brand\/logo\.svg$/);
+    await expect(logo).toHaveAttribute("alt", "POSM TRADE");
+    expect((await logo.boundingBox()).width).toBeGreaterThan(100);
   });
 });
 
@@ -117,7 +122,7 @@ test.describe("menu", () => {
 });
 
 test("a reload starts at the top, also after a menu link left a #section in the address", async ({ page }) => {
-  await page.goto("#projects");
+  await page.goto("#portfolio");
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(500);
   await page.reload();
   await page.waitForTimeout(600);
@@ -125,14 +130,7 @@ test("a reload starts at the top, also after a menu link left a #section in the 
   expect(new URL(page.url()).hash).toBe("");
 });
 
-test("years chart: every bar starts on the same line", async ({ page }) => {
-  await page.goto("");
-  const years = page.locator(".years");
-  await years.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(2000);
-  const bottoms = await page.locator(".year-bar").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().bottom)));
-  expect(new Set(bottoms).size).toBe(1);
-});
+
 
 test.describe("3D stand", () => {
   test("comes out of the box and assembles itself, packs up and assembles again with the button", async ({ page }) => {
@@ -143,10 +141,9 @@ test.describe("3D stand", () => {
     await stage.scrollIntoViewIfNeeded(); // on a phone the stand sits below the order form
     await stage.evaluate((s) => s.stand.speed(5)); // the real film takes ~29 s
     await expect.poll(() => stage.evaluate((s) => s.standState().step), { timeout: 5000 }).toBeGreaterThan(0);
-    await expect(stage.locator(".stand-steps")).toHaveClass(/is-shown/);
+    // the step caption is gone (Pankevych 2026-12-10: «опис прибираємо»)
+    await expect(stage.locator(".stand-steps")).toHaveCount(0);
     await expect.poll(() => stage.evaluate((s) => s.standState().introDone), { timeout: 15000 }).toBe(true);
-    // the presentation turn, then the captions go
-    await expect(stage.locator(".stand-steps")).not.toHaveClass(/is-shown/, { timeout: 8000 });
     const btn = stage.locator(".stand-toggle");
     await btn.click();
     await expect(btn).toHaveAttribute("aria-pressed", "true");
@@ -157,7 +154,7 @@ test.describe("3D stand", () => {
     expect(errors).toEqual([]);
   });
 
-  test("the whole film stays in the frame and the caption never covers the stand", async ({ page }) => {
+  test("the whole film stays in the frame", async ({ page }) => {
     test.setTimeout(60_000);
     await page.goto("");
     const stage = page.locator("[data-stand3d]");
@@ -188,8 +185,6 @@ test.describe("3D stand", () => {
       }
       expect(all.y, at).toBeGreaterThan(frame.y - 2);
       expect(all.b, at).toBeLessThan(frame.y + frame.height + 2);
-      const cap = await stage.locator(".stand-steps li.is-on").boundingBox();
-      if (cap) expect(cap.y + cap.height, at).toBeLessThan(all.y + 4);
     }
   });
 
@@ -256,31 +251,6 @@ test.describe("3D stand", () => {
   }
 });
 
-test.describe("projects", () => {
-  test("every tab shows its own panel; arrows move between tabs", async ({ page }) => {
-    await page.goto("");
-    await page.locator("#projects").scrollIntoViewIfNeeded();
-    const tabs = page.locator(".proj-tab");
-    const n = await tabs.count();
-    expect(n).toBe(8);
-    for (let i = 0; i < n; i++) {
-      await tabs.nth(i).click();
-      await expect(tabs.nth(i)).toHaveAttribute("aria-selected", "true");
-      await expect(page.locator(".proj-panel.is-active")).toHaveCount(1);
-      const id = await tabs.nth(i).getAttribute("aria-controls");
-      await expect(page.locator(`#${id}`)).toHaveClass(/is-active/);
-    }
-    await tabs.nth(0).click();
-    await page.keyboard.press("ArrowRight");
-    await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-  });
-
-  test("year chart has 2021–2026", async ({ page }) => {
-    await page.goto("");
-    await expect(page.locator(".year-label")).toHaveText([/^2021/, /^2022/, /^2023/, /^2024/, /^2025/, /^2026/]);
-  });
-});
-
 test.describe("contacts", () => {
   test("sales department first (Gergel, Anishchenko), then the director, logistics and accounting", async ({ page }) => {
     await page.goto("");
@@ -327,32 +297,31 @@ test.describe("contacts", () => {
 });
 
 test.describe("illustrations", () => {
-  test("services: six detailed 3D drawings, each fully inside its card", async ({ page }) => {
+  test("what we make: nine products in a 3 × 3 grid, each with its own detailed 3D drawing inside the card", async ({ page, isMobile }) => {
     await page.goto("");
-    await page.locator("#services").scrollIntoViewIfNeeded();
+    await page.locator("#products").scrollIntoViewIfNeeded();
     await page.waitForTimeout(1500);
-    const cards = page.locator(".service-card");
-    await expect(cards).toHaveCount(6);
+    const cards = page.locator(".make-card");
+    await expect(cards).toHaveCount(9);
+    const ids = await page.locator(".make-art svg").evaluateAll((s) => s.map((e) => e.getAttribute("data-iso")));
+    expect(ids).toEqual(["floor", "table", "tray", "gift", "barketa", "pallet", "figure", "shelf", "decoration"]);
     for (const card of await cards.all()) {
-      const stage = await card.locator(".service-icon").boundingBox();
-      const art = await card.locator(".service-icon svg").boundingBox();
-      expect(await card.locator(".service-icon svg").getAttribute("data-iso")).toBeTruthy();
+      const stage = await card.locator(".make-art").boundingBox();
+      const art = await card.locator(".make-art svg").boundingBox();
       expect(art.y).toBeGreaterThanOrEqual(stage.y - 1);
       expect(art.y + art.height).toBeLessThanOrEqual(stage.y + stage.height + 1);
       expect(art.x).toBeGreaterThanOrEqual(stage.x - 1);
       expect(art.x + art.width).toBeLessThanOrEqual(stage.x + stage.width + 1);
     }
-  });
-
-  test("projects: every type has its own 3D drawing", async ({ page }) => {
-    await page.goto("");
-    const ids = await page.locator(".proj-panel svg").evaluateAll((s) => s.map((e) => e.getAttribute("data-iso")));
-    expect(ids).toEqual(["floor", "table", "figure", "box", "decoration", "pallet", "tray", "cube"]);
+    // three in a row on a desktop, two on a phone
+    const tops = await cards.evaluateAll((els) => els.slice(0, 3).map((e) => Math.round(e.getBoundingClientRect().top)));
+    if (isMobile) expect(tops[0]).toBe(tops[1]);
+    else expect(new Set(tops).size).toBe(1);
   });
 });
 
 test.describe("content rules", () => {
-  test("assistants: ten drawn task cards, no photos, no internal names, a call to action", async ({ page }) => {
+  test("assistants: ten drawn task cards, no photos, no internal names; «need a quote?» leads to the request", async ({ page }) => {
     for (const dir of ["", "cs/", "en/"]) {
       await page.goto(dir);
       await expect(page.locator(".agent-card")).toHaveCount(10);
@@ -360,44 +329,46 @@ test.describe("content rules", () => {
       await expect(page.locator(".agent-card svg")).toHaveCount(10);
       const text = await page.locator("#agents").innerText();
       expect(text).not.toMatch(/Галочк|Звітник|Наліпк|Halo[cč]k|Zvitnyk|Nalipk|Maket/u);
-      await expect(page.locator(".agents-cta a[href='#contact']")).toBeVisible();
+      await expect(page.locator(".agents-cta a[href='#request']")).toBeVisible();
       await expect(page.locator(".proven-badge")).toBeVisible();
     }
+    await page.goto("");
+    await expect(page.locator(".agents-cta h3")).toHaveText("Потрібен прорахунок?");
   });
 
-  test("recently delivered: three stands, a carousel of real 3D views with their facts", async ({ page }) => {
+  test("hero: the approved texts and the two buttons «send a request» and «our work»", async ({ page }) => {
     await page.goto("");
-    const cases = page.locator(".case");
-    await expect(cases).toHaveCount(3);
-    await cases.first().scrollIntoViewIfNeeded();
-    for (const img of await page.locator(".case-img").all()) {
+    await expect(page.locator("h1")).toHaveText(/Ми зробимо ваш товар\s+помітним\s+на полиці/);
+    await expect(page.locator(".hero3 .lead")).toHaveText("Картонні дисплеї та POS-матеріали: від конструкції до доставки.");
+    await expect(page.locator(".hero3-actions a[href='#request']")).toHaveText(/Надіслати запит/);
+    await expect(page.locator(".hero3-actions a[href='#portfolio']")).toHaveText("Наші роботи");
+    await expect(page.locator("#about")).toContainText("У POS-матеріалах з 2004 року");
+  });
+
+  test("clients: the logo grid from logo_comp.pdf, every logo loads and has its name", async ({ page }) => {
+    await page.goto("");
+    const logos = page.locator(".client-grid img");
+    await expect(logos).toHaveCount(35);
+    for (const img of await logos.all()) {
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate((i) => i.complete && i.naturalWidth)).toBeGreaterThan(0);
+      expect((await img.getAttribute("alt")).length).toBeGreaterThan(1);
     }
-    await expect(cases.first()).toContainText("477 × 306 × 1575");
-    await expect(cases.nth(1)).toContainText("620 × 253 × 1648");
-    await expect(cases.nth(2)).toContainText("429 × 265 × 1772");
-    const first = cases.first();
-    await expect(first.locator(".case-img.is-active")).toHaveCount(1);
-    const before = await first.locator(".case-img.is-active").getAttribute("src");
-    await first.locator(".case-next").click();
-    await expect.poll(() => first.locator(".case-img.is-active").getAttribute("src")).not.toBe(before);
-    await first.locator(".case-dot").nth(2).click();
-    await expect(first.locator(".case-img.is-active")).toHaveAttribute("src", /-back\.webp$/);
   });
 
-  test("about: who we are with six reasons, FAQ opens, call to action leads to the order form", async ({ page }) => {
+  test("portfolio: real works and places for product photos; production photo place with 1 700+", async ({ page }) => {
     await page.goto("");
-    await expect(page.locator("#about .why-card")).toHaveCount(6);
-    await expect(page.locator(".site-header a[href='#about']").first()).toBeAttached();
-    const q = page.locator(".faq-item").first();
-    await q.scrollIntoViewIfNeeded();
-    await expect(q.locator("p")).toBeHidden();
-    await q.locator("summary").click();
-    await expect(q.locator("p")).toBeVisible();
-    await expect(page.locator(".faq-item")).toHaveCount(7);
-    await expect(page.locator(".cta-band a[href='#order']")).toBeVisible();
-    await expect(page.locator(".case-brief").first()).toBeVisible();
+    await expect(page.locator(".works figure.work img")).toHaveCount(3);
+    await expect(page.locator(".works .photo-slot")).toHaveCount(3);
+    await expect(page.locator(".production3 .photo-slot")).toHaveCount(1);
+    await expect(page.locator(".production3-card [data-count]")).toHaveAttribute("data-count", "1700");
+  });
+
+  test("request: the form and a mail link with files to the sales manager", async ({ page }) => {
+    await page.goto("");
+    const req = page.locator("#request");
+    await expect(req.locator("form#order")).toHaveCount(1);
+    await expect(req.locator("a[href^='mailto:o.anishchenko@branaldi-sv.com?subject=']")).toHaveCount(1);
   });
 
   test("legal pages name the operator (POSMTRADE) with a contact and a date", async ({ page }) => {

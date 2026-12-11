@@ -2,11 +2,12 @@
 // Units are roughly centimetres of a small model; every scene lists its boxes back to front.
 import { box, project, shadow, shade, svg } from "./iso.mjs";
 
-const BLUE = "#2cc4f4";
-const BLUE2 = "#0a8fd0";
-const NAVY = "#0b2540";
-const BOARD = "#eef8fd";
-const INNER = "#dbeff8";
+const BLUE = "#3d3c74"; // brandbook 3.0: navy family + lime accent
+const BLUE2 = "#252446";
+const NAVY = "#1c1b21";
+const LIME = "#b4df52";
+const BOARD = "#f6f6f9";
+const INNER = "#e6e6ee";
 const CORAL = "#ff7a59";
 const AMBER = "#ffc94d";
 const MINT = "#3ddc97";
@@ -18,10 +19,10 @@ const g = (cls, body) => `<g${cls ? ` class="${cls}"` : ""}>${body}</g>`;
 
 // Small "P" logo on a white disc, in face coordinates (centre u,v; radius r).
 const logo = (face, u, v, r) => [
-  { face, circle: [u, v, r], color: WHITE },
-  { face, rect: [u - r * 0.32, v - r * 0.58, u - r * 0.06, v + r * 0.5], color: BLUE2 },
-  { face, rect: [u - r * 0.06, v - r * 0.02, u + r * 0.38, v + r * 0.5], color: BLUE2 },
-  { face, rect: [u - r * 0.06, v + r * 0.14, u + r * 0.16, v + r * 0.32], color: WHITE },
+  { face, circle: [u, v, r], color: BLUE2 },
+  { face, rect: [u - r * 0.32, v - r * 0.58, u - r * 0.06, v + r * 0.5], color: LIME },
+  { face, rect: [u - r * 0.06, v - r * 0.02, u + r * 0.38, v + r * 0.5], color: LIME },
+  { face, rect: [u - r * 0.06, v + r * 0.14, u + r * 0.16, v + r * 0.32], color: BLUE2 },
 ];
 
 // A product box with a printed band.
@@ -270,6 +271,35 @@ export function shippingBox() {
     ],
   });
   return svg("box", [shadow(0, 0, 34, 26, 6, "box"), g("i-pop", main)], [[0, 0, 0, 34, 26, 26]]);
+}
+
+// ---------- Gift box: printed box with a shaped window (goods inside) and a carry handle ----------
+export function giftBox() {
+  const W = 30, H = 24, D = 18;
+  const win = (cx, v0, v1, r) => {
+    const pts = [[cx - r, v0], [cx + r, v0], [cx + r, v1 - r]];
+    for (let i = 0; i <= 12; i++) {
+      const a = (i / 12) * Math.PI;
+      pts.push([cx + r * Math.cos(a), v1 - r + r * Math.sin(a)]);
+    }
+    pts.push([cx - r, v1 - r]);
+    return pts;
+  };
+  const body = box(0, 0, 0, W, H, D, BLUE2, {
+    decals: [
+      { face: "front", path: win(W / 2, 4, 19, 7.5), color: INNER },
+      { face: "front", rect: [9.2, 4, 13.4, 13], color: CORAL },
+      { face: "front", rect: [13.6, 4, 17.2, 14.5], color: AMBER },
+      { face: "front", rect: [17.4, 4, 20.8, 12.5], color: MINT },
+      { face: "front", rect: [0, 21, W, 22.2], color: LIME },
+      { face: "right", rect: [0, 21, D, 22.2], color: LIME },
+      ...logo("right", D / 2, 12, 4),
+    ],
+  });
+  const postL = box(W / 2 - 7, H, D / 2 - 0.6, 1.2, 7, 1.2, LIME);
+  const postR = box(W / 2 + 5.8, H, D / 2 - 0.6, 1.2, 7, 1.2, LIME);
+  const bar = box(W / 2 - 7, H + 7, D / 2 - 0.6, 14, 1.2, 1.2, LIME);
+  return svg("gift", [shadow(0, 0, W, D, 6, "gift"), g("i-pop", body + postL + postR + bar)], [[0, 0, 0, W, H + 8.2, D]]);
 }
 
 // ---------- Projects ----------

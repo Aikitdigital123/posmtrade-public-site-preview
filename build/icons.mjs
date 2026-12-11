@@ -7,6 +7,7 @@ import {
   decoration,
   figure,
   floorDisplay,
+  giftBox,
   labelsMarking,
   palletFrame,
   shelfStrips,
@@ -31,4 +32,5 @@ export const icons = {
   pallet: palletFrame(),
   tray: tray(),
   cube: cube(),
+  gift: giftBox(),
 };
