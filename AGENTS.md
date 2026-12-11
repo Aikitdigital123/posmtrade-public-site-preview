@@ -1,5 +1,11 @@
 # POSMTRADE public site – Agent Guide (Sajtik / Сайтік)
 
+> **PAUSED by Marina (2026-12-11: «Поки нічого не запускаємо»).** This is the DARK brandbook-3.0 preview
+> (`Aikitdigital123/posmtrade-public-site-preview`, remote `preview`). Make no changes and no deploys here until the
+> owner un-pauses it. Every requested change goes to the BLUE live site (`Aikitdigital123/posmtrade-public-site`,
+> `main`); see section «Two versions of the site» in its AGENTS.md. Never push this branch to `origin`.
+
+
 Last verified: 2026-11-23
 
 ## 1. Purpose
